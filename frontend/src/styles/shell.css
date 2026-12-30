@@ -1,0 +1,133 @@
+/* Main toolbar and dual-panel shell. */
+
+.commander-shell {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-rows: 32px minmax(0, 1fr) 26px 30px;
+  height: calc(100% - var(--system-titlebar-height));
+  margin-top: var(--system-titlebar-height);
+  min-width: 720px;
+  background: var(--rz-surface-chrome);
+  color: var(--rz-text-primary);
+}
+
+.commander-shell.system-fullscreen {
+  height: 100%;
+  margin-top: 0;
+}
+
+.main-toolbar {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1px 4px 0;
+  border-bottom: 1px solid var(--rz-border-divider);
+  background: var(--rz-surface-chrome);
+}
+
+.main-toolbar::before {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rz-border-divider);
+  content: '';
+  pointer-events: none;
+}
+
+button.main-toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  margin: 1px;
+  padding: 0;
+  border-right: 0;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+button.main-toolbar-button[aria-pressed='true'],
+button.main-toolbar-button.main-toolbar-button-pressed {
+  border-color: var(--rz-border-pressed) var(--rz-border-highlight)
+    var(--rz-border-highlight) var(--rz-border-pressed);
+  background: var(--rz-control-toggle-bg);
+}
+
+.main-toolbar-button img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.main-toolbar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-family: var(--rz-font-symbol);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.main-toolbar-button-danger .main-toolbar-icon,
+.main-toolbar-button-success .main-toolbar-icon {
+  font-family: var(--rz-font-list);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.main-toolbar-button-danger .main-toolbar-icon {
+  color: var(--rz-file-selected-text);
+}
+
+.main-toolbar-button-success .main-toolbar-icon {
+  color: var(--rz-group-select-symbol);
+}
+
+.main-toolbar-separator {
+  flex: 0 0 1px;
+  width: 1px;
+  height: 28px;
+  margin: 1px 5px;
+  background: var(--rz-border-divider);
+}
+
+.panels {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1fr);
+  min-height: 0;
+  padding: 0 4px 4px;
+  background: var(--rz-surface-chrome);
+}
+
+.panel-splitter {
+  min-height: 0;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.panels::before {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rz-border-subtle);
+  content: '';
+  pointer-events: none;
+}

@@ -1,0 +1,82 @@
+/* Command variants and global notifications. Kept last for the established cascade. */
+
+.command-bar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--rz-border-divider);
+  background: var(--rz-surface-chrome);
+}
+
+button.command-button {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 1px;
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--rz-border-divider);
+  background: var(--rz-surface-chrome);
+  font-weight: 700;
+}
+
+.command-bar .command-button {
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+}
+
+.command-bar .command-button:last-child {
+  border-right: 0;
+}
+
+button.command-button:hover {
+  background: var(--rz-command-hover-bg);
+  box-shadow: inset 0 0 0 1px var(--rz-command-hover-border);
+}
+
+button.command-button:active {
+  background: var(--rz-command-active-bg);
+  box-shadow: inset 0 0 0 1px var(--rz-command-active-border);
+}
+
+button.command-button:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 1px var(--rz-focus-ring);
+}
+
+button.command-button.main-toolbar-button {
+  padding: 0;
+  border: 0;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+button.panel-tool-button {
+  border-right: 0;
+}
+
+.app-error {
+  position: fixed;
+  right: 8px;
+  bottom: 36px;
+  max-width: 50vw;
+  padding: 5px 8px;
+  border: 1px solid var(--rz-status-error-text);
+  background: var(--rz-surface-content);
+  color: var(--rz-status-error-text);
+}
+
+.app-tooltip {
+  pointer-events: none;
+  position: fixed;
+  z-index: 1000;
+  max-width: 320px;
+  padding: 3px 6px;
+  border-radius: 0;
+  font-size: var(--rz-font-size-body);
+  line-height: 16px;
+  overflow-wrap: anywhere;
+
+  /* Hover text puts each fact on its own line. */
+  white-space: pre-line;
+}

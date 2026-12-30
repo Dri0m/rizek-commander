@@ -1,0 +1,323 @@
+/* Text viewer, tabs, scrollbar and mode control variants. */
+
+.viewer-description {
+  box-sizing: border-box;
+  height: 22px;
+  max-height: 22px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1px 3px;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-inset);
+  font-size: var(--rz-font-size-caption);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-main {
+  display: grid;
+  grid-template-rows: 24px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.viewer-view-tabs {
+  display: flex;
+  align-items: end;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px 4px 0;
+  border-bottom: 1px solid var(--rz-border-data);
+  background: var(--rz-viewer-tabs-bg);
+}
+
+.viewer-view-tabs button {
+  height: 20px;
+  min-width: 74px;
+  padding: 0 8px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--rz-surface-inset) var(--rz-border-control)
+    var(--rz-border-data) var(--rz-surface-inset);
+  border-radius: 0;
+  background: var(--rz-surface-chrome);
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.viewer-view-tabs button.active-view-tab {
+  border-bottom-color: var(--rz-border-highlight);
+  background: var(--rz-surface-content);
+}
+
+.viewer-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14px;
+  min-height: 0;
+  background: var(--rz-surface-content);
+}
+
+.viewer-content {
+  position: relative;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--rz-surface-content);
+  overflow-anchor: none;
+}
+
+.viewer-rows {
+  min-width: max-content;
+  padding: 3px 5px;
+}
+
+.viewer-placeholder .viewer-row {
+  color: var(--rz-text-disabled);
+}
+
+.viewer-row {
+  height: 16px;
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-viewer);
+  font-size: var(--rz-font-size-body);
+  font-weight: 700;
+  line-height: 16px;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.viewer-hex-row {
+  display: grid;
+  grid-template-columns: 94px 384px auto;
+  gap: 10px;
+}
+
+.viewer-row-offset {
+  color: var(--rz-text-secondary);
+}
+
+.viewer-row-preview {
+  color: var(--rz-viewer-preview-text);
+}
+
+.viewer-custom-scrollbar {
+  position: relative;
+  min-height: 0;
+  border-left: 1px solid var(--rz-border-data);
+  background: var(--rz-surface-chrome);
+}
+
+.viewer-custom-thumb {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  min-height: 8px;
+  border: 1px solid var(--rz-border-control);
+  background: var(--rz-scrollbar-thumb);
+}
+
+.viewer-highlight-byte {
+  animation: viewer-highlight-fade 1s ease-out forwards;
+  background: var(--rz-viewer-byte-highlight);
+}
+
+@keyframes viewer-highlight-fade {
+  from {
+    background: var(--rz-viewer-byte-highlight);
+  }
+
+  to {
+    background: transparent;
+  }
+}
+
+/* Syntax classes come from backend ViewerTextSpan.class; text is never altered. */
+.viewer-syntax-keyword {
+  color: var(--rz-viewer-syntax-keyword);
+}
+
+.viewer-syntax-type {
+  color: var(--rz-viewer-syntax-type);
+}
+
+.viewer-syntax-builtin {
+  color: var(--rz-viewer-syntax-builtin);
+}
+
+.viewer-syntax-function {
+  color: var(--rz-viewer-syntax-function);
+}
+
+.viewer-syntax-constant {
+  color: var(--rz-viewer-syntax-constant);
+}
+
+.viewer-syntax-variable {
+  color: var(--rz-viewer-syntax-variable);
+}
+
+.viewer-syntax-tag {
+  color: var(--rz-viewer-syntax-tag);
+}
+
+.viewer-syntax-attribute {
+  color: var(--rz-viewer-syntax-attribute);
+}
+
+.viewer-syntax-string {
+  color: var(--rz-viewer-syntax-string);
+}
+
+.viewer-syntax-escape {
+  color: var(--rz-viewer-syntax-escape);
+}
+
+.viewer-syntax-number {
+  color: var(--rz-viewer-syntax-number);
+}
+
+.viewer-syntax-comment {
+  color: var(--rz-viewer-syntax-comment);
+  font-style: italic;
+}
+
+.viewer-syntax-meta {
+  color: var(--rz-viewer-syntax-meta);
+}
+
+.viewer-syntax-inserted {
+  color: var(--rz-viewer-syntax-inserted);
+}
+
+.viewer-syntax-deleted {
+  color: var(--rz-viewer-syntax-deleted);
+}
+
+.viewer-syntax-heading {
+  color: var(--rz-viewer-syntax-heading);
+}
+
+.viewer-syntax-subheading {
+  color: var(--rz-viewer-syntax-subheading);
+}
+
+.viewer-syntax-emph {
+  font-style: italic;
+}
+
+.viewer-syntax-strong {
+  color: var(--rz-viewer-syntax-strong);
+}
+
+.viewer-message {
+  padding: 8px;
+  font-weight: 700;
+}
+
+.viewer-error {
+  color: var(--rz-status-error-text);
+}
+
+.viewer-blocked {
+  min-height: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--rz-border-subtle);
+  background: var(--rz-surface-muted);
+  color: var(--rz-text-blocked);
+}
+
+.viewer-status {
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+  min-width: 0;
+  overflow: visible;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 21px 2px 5px;
+  border-top: 1px solid var(--rz-border-data);
+  background: var(--rz-surface-chrome);
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.viewer-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-bottom-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.viewer-bottom-controls button,
+.viewer-bottom-controls input {
+  height: 18px;
+  padding: 0 4px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.viewer-bottom-controls input {
+  width: 62px;
+  background: var(--rz-surface-content);
+}
+
+.viewer-mode-select-wrap {
+  width: 92px;
+  height: 20px;
+}
+
+.viewer-bottom-controls .viewer-mode-select {
+  height: 20px;
+  padding: 0 18px 0 6px;
+  border-radius: 0;
+}
+
+.viewer-mode-select-arrow {
+  top: 1px;
+}
+
+.viewer-mode-menu {
+  position: absolute;
+  right: 0;
+  bottom: 21px;
+  z-index: 60;
+  width: 112px;
+  padding: 2px;
+}
+
+.viewer-mode-option {
+  padding: 0 6px 0 4px;
+}
+
+.viewer-mode-option::before {
+  width: 16px;
+  content: '';
+}
+
+.viewer-mode-option.selected-mode::before {
+  content: '✓';
+}
+
+.viewer-mode-option:hover,
+.viewer-mode-option:focus,
+.viewer-mode-option.selected-mode {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.viewer-bottom-controls button:disabled,
+.viewer-bottom-controls input:disabled,
+.image-viewer-controls button:disabled {
+  color: var(--rz-text-disabled);
+  background: var(--rz-surface-disabled);
+}

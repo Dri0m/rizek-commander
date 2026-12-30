@@ -1,0 +1,128 @@
+/* Shared selector, popup, option, input and progress primitives.
+   Keep per-control geometry and state variants in their owning stylesheet. */
+.viewer-mode-select-wrap,
+.operation-select-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.viewer-bottom-controls .viewer-mode-select,
+.operation-select,
+.volume-selector-button {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--rz-border-inset) var(--rz-border-bevel-light)
+    var(--rz-border-bevel-light) var(--rz-border-inset);
+  background: var(--rz-surface-inset);
+  text-align: left;
+}
+
+.viewer-bottom-controls .viewer-mode-select:hover,
+.operation-select:hover,
+.volume-selector-button:hover {
+  background: var(--rz-surface-inset);
+}
+
+.viewer-mode-select-label,
+.operation-select-label,
+.volume-selector-label,
+.volume-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viewer-mode-select-arrow,
+.operation-select-arrow {
+  pointer-events: none;
+  position: absolute;
+  right: 5px;
+  line-height: 18px;
+  color: var(--rz-text-primary);
+}
+
+.viewer-mode-select:disabled + .viewer-mode-select-arrow,
+.operation-select:disabled + .operation-select-arrow {
+  color: var(--rz-text-disabled);
+}
+
+.viewer-mode-menu,
+.operation-select-menu,
+.volume-menu,
+.context-menu,
+.context-submenu,
+.app-tooltip {
+  box-sizing: border-box;
+  border: 1px solid var(--rz-border-control);
+  background: var(--rz-surface-content);
+  box-shadow: var(--rz-shadow-popup);
+}
+
+.viewer-mode-menu,
+.operation-select-menu,
+.context-menu,
+.context-submenu,
+.app-tooltip {
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+}
+
+.viewer-mode-option,
+.operation-select-option,
+.volume-option,
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 20px;
+  border: 0;
+  background: var(--rz-surface-content);
+  text-align: left;
+}
+
+.viewer-mode-option,
+.operation-select-option,
+.context-menu-item {
+  color: inherit;
+  font: inherit;
+  line-height: 18px;
+}
+
+.create-directory-input,
+.group-select-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 26px;
+  padding: 2px 6px;
+  border: 1px solid var(--rz-input-border);
+  background: var(--rz-surface-content);
+  color: var(--rz-text-emphasis);
+  font: inherit;
+}
+
+.create-directory-input:focus,
+.group-select-input:focus,
+.group-select-number-row input:focus {
+  outline: 1px solid var(--rz-menu-active-bg);
+  outline-offset: 0;
+}
+
+.copy-progress-bar,
+.copy-worker-progress {
+  overflow: hidden;
+  border: 1px solid var(--rz-border-progress);
+  background: var(--rz-surface-content);
+}
+
+.copy-progress-fill,
+.copy-worker-progress-fill {
+  height: 100%;
+  background: var(--rz-progress-fill);
+}

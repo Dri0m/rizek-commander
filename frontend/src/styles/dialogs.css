@@ -1,0 +1,180 @@
+/* Message, directory and group-selection dialogs. */
+
+.message-window-content {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+  padding: 18px 18px 12px;
+  background: var(--rz-surface-dialog);
+}
+
+.message-icon {
+  width: 42px;
+  height: 42px;
+  margin-top: 2px;
+}
+
+.message-icon img {
+  display: block;
+  width: 42px;
+  height: 42px;
+}
+
+.message-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 32px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.message-text {
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 2px;
+  line-height: 17px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Shared dialog action button size. */
+.message-actions button,
+.create-directory-actions button,
+.group-select-actions button {
+  min-width: 76px;
+  height: 24px;
+  padding: 0 16px;
+}
+
+.create-directory-window {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 1fr 28px;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 12px 10px;
+  background: var(--rz-surface-dialog);
+}
+
+.group-select-window {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 26px 22px 96px 30px;
+  gap: 8px;
+  min-height: 0;
+  padding: 14px 12px 12px;
+  background: var(--rz-surface-dialog);
+}
+
+.create-directory-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+}
+
+.create-directory-status {
+  line-height: 16px;
+}
+
+.create-directory-status:focus {
+  outline: 1px dotted var(--rz-text-detail);
+  outline-offset: 1px;
+}
+
+.group-select-options {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.group-select-position-options {
+  display: grid;
+  grid-template-rows: 26px 26px 18px;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--rz-border-group);
+}
+
+.group-select-number-row {
+  display: grid;
+  grid-template-columns: 96px 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  line-height: 20px;
+}
+
+.group-select-number-row input {
+  box-sizing: border-box;
+  width: 80px;
+  height: 26px;
+  padding: 1px 4px;
+  border: 1px solid var(--rz-input-border);
+  background: var(--rz-surface-content);
+  color: var(--rz-text-emphasis);
+  font: inherit;
+}
+
+.group-select-number-row input[aria-invalid='true'] {
+  border-color: var(--rz-status-error-border);
+}
+
+.group-select-validation {
+  overflow: hidden;
+  color: var(--rz-status-error-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-select-sequence {
+  grid-column: 2 / -1;
+  overflow: hidden;
+  min-width: 0;
+  color: var(--rz-text-sequence);
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-select-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.group-select-case-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  line-height: 18px;
+}
+
+.group-select-case-label input {
+  margin: 0;
+}
+
+.create-directory-actions,
+.group-select-actions {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.group-select-actions {
+  padding-top: 2px;
+}

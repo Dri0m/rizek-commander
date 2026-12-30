@@ -1,0 +1,14 @@
+node_modules/
+.bin/
+.gomodcache/
+.e2e-work/
+coverage/
+frontend/coverage/
+frontend/dist/
+frontend/wailsjs/
+playwright-report/
+test-results/
+build/bin/
+frontend/package-lock.json
+package-lock.json
+go.sum

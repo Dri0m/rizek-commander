@@ -1,0 +1,19 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Řízek Commander",
+  "outputfilename": "rizek",
+  "frontend:install": "npm ci",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "info": {
+    "companyName": "dri0m",
+    "productName": "Řízek Commander",
+    "copyright": "Copyright © 2026 dri0m",
+    "comments": "Dual-panel file manager"
+  },
+  "author": {
+    "name": "dri0m",
+    "email": "dri0m@seznam.cz"
+  }
+}

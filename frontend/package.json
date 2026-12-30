@@ -1,0 +1,75 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "npm@12.2.1",
+  "engines": {
+    "node": ">=26.12.1 <27",
+    "npm": ">=12 <13"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=26.12.1 <27",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": ">=12 <13",
+      "onFail": "error"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/clean-dist.mjs && vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "format": "prettier --write . ../e2e ../README.md ../eslint.config.mjs ../prettier.config.mjs --ignore-path ../.prettierignore",
+    "format:check": "prettier --check . ../e2e ../README.md ../eslint.config.mjs ../prettier.config.mjs --ignore-path ../.prettierignore",
+    "lint": "cd .. && frontend/node_modules/.bin/eslint --config eslint.config.mjs frontend e2e",
+    "lint:fix": "cd .. && frontend/node_modules/.bin/eslint --config eslint.config.mjs frontend e2e --fix",
+    "stylelint": "stylelint \"src/**/*.css\" \"src/**/*.svelte\"",
+    "stylelint:fix": "stylelint \"src/**/*.css\" \"src/**/*.svelte\" --fix",
+    "test": "vitest run",
+    "test:thumbnail-coverage": "vitest run src/lib/thumbnailLoadingController.test.ts --coverage --coverage.provider=v8 --coverage.include=src/lib/thumbnailLoadingController.ts --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=90 --coverage.thresholds.statements=90",
+    "test:coverage": "vitest run src/lib/copyOperation.test.ts src/lib/moveOperation.test.ts src/lib/deleteOperation.test.ts src/lib/operationWorkerProgress.test.ts src/lib/windowState.test.ts src/lib/operationSessionController.test.ts src/lib/virtualResultPageCache.test.ts src/lib/segmentedVirtualScroll.test.ts src/lib/virtualResultController.test.ts src/lib/virtualPointerSelection.test.ts src/lib/virtualResultSources.test.ts src/lib/virtualPanelRows.test.ts src/lib/virtualPanelEntryTarget.test.ts src/lib/panelMetadata.test.ts src/lib/fileSearchController.test.ts src/lib/flatViewController.test.ts src/lib/operationLaunchController.test.ts src/lib/panelLoadingController.test.ts src/lib/panelProducerCleanup.test.ts src/lib/archiveBrowseController.test.ts src/lib/appCommands.test.ts src/lib/entryActivationController.test.ts src/lib/nativeDragOutController.test.ts src/lib/openWithController.test.ts src/lib/multiRenameController.test.ts --coverage --coverage.provider=v8 --coverage.include=src/lib/copyOperation.ts --coverage.include=src/lib/moveOperation.ts --coverage.include=src/lib/deleteOperation.ts --coverage.include=src/lib/operationWorkerProgress.ts --coverage.include=src/lib/windowState.ts --coverage.include=src/lib/operationSessionController.ts --coverage.include=src/lib/virtualResultPageCache.ts --coverage.include=src/lib/segmentedVirtualScroll.ts --coverage.include=src/lib/virtualResultController.ts --coverage.include=src/lib/virtualPointerSelection.ts --coverage.include=src/lib/virtualResultSources.ts --coverage.include=src/lib/virtualPanelRows.ts --coverage.include=src/lib/virtualPanelEntryTarget.ts --coverage.include=src/lib/panelMetadata.ts --coverage.include=src/lib/fileSearchController.ts --coverage.include=src/lib/flatViewController.ts --coverage.include=src/lib/operationLaunchController.ts --coverage.include=src/lib/panelLoadingController.ts --coverage.include=src/lib/panelProducerCleanup.ts --coverage.include=src/lib/archiveBrowseController.ts --coverage.include=src/lib/appCommands.ts --coverage.include=src/lib/entryActivationController.ts --coverage.include=src/lib/nativeDragOutController.ts --coverage.include=src/lib/openWithController.ts --coverage.include=src/lib/multiRenameController.ts --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=90 --coverage.thresholds.statements=90",
+    "test:e2e": "NODE_PATH=./node_modules playwright test --config ../e2e/playwright.config.ts",
+    "test:e2e:headed": "NODE_PATH=./node_modules playwright test --config ../e2e/playwright.config.ts --headed",
+    "playwright:install": "playwright install chromium",
+    "wailsjs:normalize": "node scripts/normalize-generated-whitespace.mjs",
+    "wailsjs:check": "node scripts/normalize-generated-whitespace.mjs --check",
+    "test:image-viewer-coverage": "vitest run src/lib/imageViewer.test.ts src/lib/imageViewerPreviewCache.test.ts --coverage --coverage.provider=v8 --coverage.include=src/lib/imageViewerController.ts --coverage.include=src/lib/imageViewerGeometry.ts --coverage.include=src/lib/imageViewerGuards.ts --coverage.include=src/lib/imageViewerTiles.ts --coverage.include=src/lib/imageViewerNativeInput.ts --coverage.include=src/lib/imageViewerPreviewCache.ts --coverage.thresholds.lines=90 --coverage.thresholds.functions=90 --coverage.thresholds.branches=90 --coverage.thresholds.statements=90"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@tsconfig/svelte": "5.0.9",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "eslint-plugin-svelte": "3.24.1",
+    "globals": "17.15.1",
+    "picomatch": "4.0.7",
+    "postcss-html": "2.0.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-svelte": "4.1.1",
+    "stylelint": "17.16.0",
+    "stylelint-config-html": "2.0.0",
+    "stylelint-config-standard": "40.0.0",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.2",
+    "tslib": "^2.9.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "postcss-html": {
+      "htmlparser2": "12.0.0"
+    }
+  }
+}

@@ -1,0 +1,521 @@
+/* Window taskbar, volumes, context menu and panel paths. */
+
+.window-taskbar {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 4px;
+  border-top: 1px solid var(--rz-border-subtle);
+  background: var(--rz-surface-chrome);
+}
+
+.window-taskbar button {
+  height: 21px;
+  max-width: 180px;
+  overflow: hidden;
+  padding: 0 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window-taskbar button.focused-task {
+  background: var(--rz-window-title-active-bg);
+  border-color: var(--rz-window-active-border);
+  font-weight: 700;
+}
+
+.window-taskbar button.minimized-task {
+  background: var(--rz-surface-chrome);
+}
+
+.window-taskbar button.success-task {
+  background: var(--rz-task-success-bg);
+  border-color: var(--rz-task-success-border);
+}
+
+.window-taskbar button.warning-task {
+  background: var(--rz-task-warning-bg);
+  border-color: var(--rz-task-warning-border);
+}
+
+.window-taskbar button.danger-task {
+  background: var(--rz-task-error-bg);
+  border-color: var(--rz-status-error-border);
+}
+
+.window-taskbar button.progress-task {
+  --task-fill: var(--rz-task-progress-fill);
+  --task-track: var(--rz-surface-chrome);
+
+  background: linear-gradient(
+    to right,
+    var(--task-fill) 0 var(--task-progress, 0%),
+    var(--task-track) var(--task-progress, 0%) 100%
+  );
+}
+
+.window-taskbar button.queued-progress-task {
+  border-style: dashed;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--rz-surface-chrome) 0 4px,
+    var(--rz-task-queued-stripe) 4px 8px
+  );
+  color: var(--rz-text-secondary);
+}
+
+.window-taskbar button.paused-progress-task {
+  --task-fill: var(--rz-task-paused-fill);
+  --task-track: var(--rz-task-warning-bg);
+
+  border-color: var(--rz-task-warning-border);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--rz-task-paused-stripe) 0 4px,
+      transparent 4px 8px
+    ),
+    linear-gradient(
+      to right,
+      var(--task-fill) 0 var(--task-progress, 0%),
+      var(--task-track) var(--task-progress, 0%) 100%
+    );
+}
+
+.window-taskbar button.success-progress-task {
+  --task-fill: var(--rz-task-success-bg);
+
+  border-color: var(--rz-task-success-border);
+}
+
+.window-taskbar button.warning-progress-task {
+  --task-fill: var(--rz-task-warning-fill);
+  --task-track: var(--rz-task-warning-bg);
+
+  border-color: var(--rz-task-warning-border);
+}
+
+.window-taskbar button.danger-progress-task {
+  --task-fill: var(--rz-task-error-fill);
+  --task-track: var(--rz-task-error-bg);
+
+  border-color: var(--rz-status-error-border);
+}
+
+.window-taskbar button.progress-task.focused-task {
+  border-color: var(--rz-window-active-border);
+  box-shadow: inset 0 0 0 1px var(--rz-window-active-border);
+}
+
+.window-taskbar .task-queue {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 3px;
+  border: 1px solid var(--rz-task-queue-border);
+  background: var(--rz-surface-content);
+  font-size: var(--rz-font-size-caption);
+  font-weight: 700;
+  line-height: 13px;
+}
+
+.window-taskbar .task-queue-order {
+  margin-left: 1px;
+  font-weight: 400;
+}
+
+.window-taskbar-empty {
+  color: var(--rz-text-secondary);
+  font-size: var(--rz-font-size-caption);
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: var(--rz-surface-chrome);
+}
+
+.panel-files {
+  display: grid;
+  grid-template-rows: 24px 23px 22px minmax(0, 1fr) 22px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: var(--rz-surface-chrome);
+}
+
+.panel-files.covered {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.file-table,
+.panel-image {
+  box-sizing: border-box;
+  border: 1px solid var(--rz-border-data);
+}
+
+.panel-image {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-top: 0;
+}
+
+.active-panel {
+  box-shadow: none;
+}
+
+.disk-bar,
+.disk-info-row,
+.path-bar,
+.path-row,
+.status-bar,
+.command-bar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.disk-bar {
+  gap: 2px;
+  padding: 2px 3px 1px 0;
+  background: var(--rz-surface-chrome);
+  overflow: hidden;
+}
+
+.disk-button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  max-width: 118px;
+  overflow: hidden;
+  padding: 0 5px 0 4px;
+  border-color: transparent;
+  background: var(--rz-surface-chrome);
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.disk-button.mounted {
+  background: var(--rz-window-title-active-bg);
+  border-color: var(--rz-volume-active-border);
+}
+
+.disk-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disk-info-row,
+.image-viewer-controls {
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+}
+
+.disk-info-row {
+  position: relative;
+  gap: 5px;
+  padding: 1px 0;
+  background: var(--rz-surface-chrome);
+}
+
+.volume-selector {
+  position: relative;
+  flex: 0 0 116px;
+  min-width: 0;
+}
+
+.volume-selector-button {
+  gap: 3px;
+  height: 20px;
+  min-width: 0;
+  padding: 0 3px;
+}
+
+.volume-selector-label {
+  flex: 1;
+}
+
+.volume-selector-arrow {
+  flex: 0 0 auto;
+  line-height: 18px;
+}
+
+.volume-menu {
+  position: absolute;
+  top: 21px;
+  left: 0;
+  z-index: 30;
+  width: 220px;
+  max-height: 176px;
+  overflow-y: auto;
+}
+
+.volume-option {
+  gap: 4px;
+  min-width: 0;
+  padding: 0 5px;
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+}
+
+.volume-option.active-volume-option {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+}
+
+.context-menu,
+.context-submenu {
+  position: absolute;
+  z-index: 50;
+  width: 172px;
+  padding: 2px;
+  user-select: none;
+}
+
+.context-menu {
+  position: fixed;
+}
+
+.context-menu-branch {
+  position: relative;
+}
+
+.context-menu-item {
+  justify-content: space-between;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.context-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context-menu-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin-right: 5px;
+  object-fit: contain;
+}
+
+.context-menu-secondary {
+  flex: 0 0 auto;
+  margin-left: 5px;
+  color: var(--rz-file-hidden-text);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.context-menu-item.active-context-menu-item .context-menu-secondary,
+.context-menu-branch.active-context-menu-branch
+  > .context-menu-parent
+  .context-menu-secondary {
+  color: inherit;
+}
+
+.context-menu-item.active-context-menu-item,
+.context-menu-branch.active-context-menu-branch > .context-menu-parent {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.context-menu-separator {
+  height: 1px;
+  margin: 3px 4px;
+  background: var(--rz-border-divider);
+}
+
+.context-menu-arrow {
+  flex: 0 0 auto;
+  padding-left: 8px;
+  font-size: 10px;
+}
+
+.context-submenu {
+  display: none;
+  top: -3px;
+  left: calc(100% - 1px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.context-submenu-open-with {
+  width: min(300px, calc(100vw - 8px));
+}
+
+.context-menu-branch.active-context-menu-branch > .context-submenu {
+  display: block;
+}
+
+.volume-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.volume-space {
+  flex: 1;
+  min-width: 70px;
+  overflow: hidden;
+  color: var(--rz-text-detail);
+  font-weight: 400;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path-row {
+  gap: 0;
+  background: var(--rz-surface-chrome);
+}
+
+.path-bar {
+  flex: 1;
+  gap: 8px;
+  align-self: stretch;
+  padding: 0 4px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--rz-border-control) var(--rz-border-path-light)
+    var(--rz-border-path-light) var(--rz-border-control);
+  background: var(--rz-path-inactive-bg);
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.active-panel .path-bar {
+  background: var(--rz-path-active-bg);
+}
+
+.path-text {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path-segment {
+  display: block;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  line-height: 18px;
+  vertical-align: baseline;
+}
+
+button.path-segment:hover,
+button.path-segment:focus {
+  background: transparent;
+  text-decoration: underline;
+}
+
+button.path-segment:focus {
+  outline: 1px dotted var(--rz-focus-ring);
+  outline-offset: 0;
+}
+
+.path-current-segment {
+  cursor: default;
+}
+
+.path-separator {
+  flex: 0 0 auto;
+  line-height: 18px;
+}
+
+.path-input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+  padding: 0 2px;
+  border: 0;
+  background: var(--rz-surface-content);
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-list);
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.path-input:focus {
+  outline: 1px solid var(--rz-focus-ring);
+  outline-offset: -1px;
+}
+
+.panel-tool-buttons {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, 28px);
+  align-items: center;
+  align-self: stretch;
+  flex: 0 0 61px;
+  gap: 0;
+  width: 61px;
+  padding-left: 4px;
+  background: var(--rz-surface-chrome);
+}
+
+.panel-tool-buttons-info {
+  position: relative;
+  margin-left: auto;
+  padding-left: 3px;
+}
+
+.panel-tool-buttons-info::before {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: -1px;
+  width: 1px;
+  background: var(--rz-border-divider);
+  content: '';
+}
+
+.panel-tool-button {
+  width: 26px;
+  height: 20px;
+  margin: 1px;
+  padding: 0;
+  font-size: var(--rz-font-size-body);
+  line-height: 18px;
+}
+
+.volume-icon {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.volume-icon img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}

@@ -1,0 +1,150 @@
+/* Multi-rename preview and controls. */
+
+.multi-rename-window {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(120px, 1fr) auto;
+  gap: 5px;
+  height: 100%;
+  padding: 7px;
+  font-size: var(--rz-font-size-body);
+}
+
+.multi-rename-preset-row,
+.multi-rename-rule-row,
+.multi-rename-format-row,
+.multi-rename-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.multi-rename-preset-name {
+  width: 150px;
+}
+
+.multi-rename-preset-dirty {
+  color: var(--rz-rename-dirty-text);
+  font-size: var(--rz-font-size-caption);
+}
+
+.multi-rename-window button,
+.multi-rename-window input {
+  min-height: 22px;
+  box-sizing: border-box;
+}
+
+.multi-rename-mask-grid {
+  display: grid;
+  grid-template-columns: 76px minmax(180px, 1fr) minmax(250px, auto);
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.multi-rename-token-buttons {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+}
+
+.multi-rename-token-buttons button {
+  white-space: nowrap;
+  padding: 1px 4px;
+  font-family: var(--rz-font-token);
+  font-size: 10px;
+}
+
+.multi-rename-rule-row > input:not([type='checkbox']) {
+  min-width: 80px;
+  flex: 1;
+}
+
+.multi-rename-rule-row label,
+.multi-rename-format-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.multi-rename-format-row input[type='number'] {
+  width: 54px;
+}
+
+.multi-rename-preview {
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--rz-border-progress);
+  background: var(--rz-surface-content);
+}
+
+.multi-rename-preview-header,
+.multi-rename-preview-row {
+  display: grid;
+  grid-template-columns:
+    34px minmax(120px, 1fr) minmax(120px, 1fr) minmax(130px, 1.2fr)
+    minmax(100px, 0.8fr);
+  min-width: 660px;
+  min-height: 22px;
+  height: 22px;
+  align-items: center;
+}
+
+.multi-rename-preview-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--rz-surface-raised);
+  font-weight: 600;
+}
+
+.multi-rename-preview-surface {
+  position: relative;
+  min-width: 660px;
+}
+
+.multi-rename-preview-row {
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.multi-rename-preview-header > span,
+.multi-rename-preview-row > span {
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px 5px;
+  border-right: 1px solid var(--rz-border-grid);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-rename-row-alternate {
+  background: var(--rz-row-alternate-overlay);
+}
+
+.multi-rename-row-error {
+  color: var(--rz-status-error-text);
+  background: var(--rz-rename-error-overlay) !important;
+}
+
+.multi-rename-status {
+  min-width: 160px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.multi-rename-error {
+  color: var(--rz-status-error-emphasis);
+}
+
+.multi-rename-warning {
+  color: var(--rz-rename-warning-text);
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

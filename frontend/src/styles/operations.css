@@ -1,0 +1,466 @@
+/* Operation forms, progress and file-column configuration. */
+
+.copy-window,
+.audit-window,
+.file-table-columns-window,
+.path-favorites-window {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 100%;
+  padding: 8px;
+  overflow: auto;
+  font-size: var(--rz-font-size-body);
+}
+
+.copy-window,
+.file-table-columns-window,
+.multi-rename-window {
+  background: var(--rz-surface-dialog);
+}
+
+.file-table-columns-window {
+  gap: 6px;
+}
+
+.file-table-columns-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+}
+
+.file-table-columns-toolbar button {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.file-table-columns-pane {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
+}
+
+.file-table-columns-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.file-table-columns-heading {
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--rz-border-data);
+  border-bottom: 0;
+  background: var(--rz-surface-content);
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.file-table-columns-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--rz-border-data);
+  background: var(--rz-surface-content);
+}
+
+.file-table-columns-list button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: 100%;
+  height: 22px;
+  min-width: 0;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--rz-surface-disabled);
+  background: var(--rz-surface-content);
+  text-align: left;
+}
+
+.file-table-columns-list button:hover {
+  background: var(--rz-list-hover-bg);
+}
+
+.file-table-columns-list button.active-column-selected {
+  background: var(--rz-file-cursor-bg);
+}
+
+.file-table-columns-list button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-table-columns-list button span:last-child {
+  color: var(--rz-text-secondary);
+}
+
+.file-table-columns-empty {
+  padding: 8px;
+  color: var(--rz-text-secondary);
+}
+
+.copy-window {
+  padding-right: 22px;
+  padding-bottom: 22px;
+}
+
+.delete-window {
+  padding-bottom: 8px;
+}
+
+.delete-source-list,
+.delete-current-path {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  color: var(--rz-text-detail);
+}
+
+.delete-source-list span,
+.delete-current-path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-source-list span {
+  min-height: 16px;
+  line-height: 16px;
+}
+
+.delete-options-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.delete-options-section label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.copy-setup-section {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+
+.copy-options-toggle {
+  grid-column: 1 / -1;
+  justify-self: start;
+  height: 22px;
+}
+
+.copy-target-label {
+  font-weight: 700;
+}
+
+.copy-target-input {
+  width: 100%;
+  min-width: 0;
+  height: 22px;
+}
+
+.copy-options-row {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-options-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 20px;
+}
+
+.copy-info-button {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.copy-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.copy-window:not(.archive-window):not(.delete-window) .copy-progress-section {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.copy-summary,
+.copy-total-eta,
+.copy-progress-meta,
+.copy-worker-meta {
+  min-width: 0;
+  color: var(--rz-text-detail);
+}
+
+.copy-progress-bar {
+  position: relative;
+  flex-shrink: 0;
+  height: 18px;
+}
+
+.copy-progress-bar span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--rz-text-emphasis);
+  font-weight: 700;
+}
+
+.copy-workers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.copy-window:not(.archive-window):not(.delete-window) .copy-workers {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+/* A long issue list scrolls inside the section and gives way before the
+   worker list does, so the action row stays at the bottom. */
+.copy-window:not(.archive-window):not(.delete-window)
+  .copy-progress-section
+  > .copy-prompt {
+  flex: 0 1000 auto;
+  min-height: 64px;
+  overflow: auto;
+}
+
+.copy-worker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.copy-worker-paths,
+.copy-worker-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+}
+
+.copy-worker-meta {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.copy-worker-paths span,
+.copy-worker-meta span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-worker-from-cell {
+  display: flex;
+  min-width: 0;
+}
+
+.copy-worker-phase {
+  flex: 0 0 auto;
+  margin-right: 5px;
+  color: var(--rz-text-secondary);
+  font-weight: 700;
+}
+
+.copy-worker-from-path {
+  min-width: 0;
+}
+
+.copy-worker-progress {
+  height: 7px;
+}
+
+.copy-prompt {
+  padding: 7px;
+  border: 1px solid var(--rz-border-prompt);
+  background: var(--rz-prompt-bg);
+}
+
+.copy-error {
+  border-color: var(--rz-status-error-border);
+  background: var(--rz-status-error-bg);
+}
+
+.copy-prompt p {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.operation-error-mount {
+  font-size: var(--rz-font-size-body);
+}
+
+.archive-warning-details {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 8px;
+  margin: 6px 0;
+  font-size: var(--rz-font-size-body);
+}
+
+.archive-warning-details dt {
+  font-weight: 700;
+}
+
+.archive-warning-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.archive-warning-list {
+  margin: 4px 0 6px 18px;
+  padding: 0;
+}
+
+.copy-prompt-actions,
+.copy-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.copy-prompt-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.operation-action-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.copy-actions {
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.copy-action-buttons {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.operation-speed-limit-control {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.operation-speed-limit-control label,
+.operation-speed-limit-setup label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.operation-speed-limit-input {
+  width: 76px;
+  min-width: 0;
+}
+
+.operation-select-wrap {
+  height: 22px;
+  min-width: 0;
+}
+
+.operation-select {
+  height: 22px;
+  min-width: 0;
+  padding: 0 18px 0 5px;
+  border-radius: 0;
+}
+
+.operation-select-arrow {
+  top: 2px;
+}
+
+.operation-select-menu {
+  position: fixed;
+  z-index: 90;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.operation-select-option {
+  padding: 0 6px 0 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.operation-select-option.active-operation-option {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.operation-speed-limit-set {
+  min-width: 42px;
+}
+
+.operation-speed-limit-error {
+  color: var(--rz-status-error-text);
+  font-size: var(--rz-font-size-caption);
+  line-height: 16px;
+}
+
+.copy-actions button,
+.copy-prompt-actions button {
+  min-width: 76px;
+  height: 24px;
+}
+
+.copy-actions .operation-speed-limit-set {
+  min-width: 42px;
+}
+
+.copy-actions .delete-forever-button,
+.copy-prompt-actions .delete-forever-button {
+  min-width: 164px;
+  color: var(--rz-action-danger-text);
+}

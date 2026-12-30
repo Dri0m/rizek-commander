@@ -1,0 +1,585 @@
+/* Audit, favorites, Open With and SFTP windows. */
+
+.audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.audit-entry-main {
+  display: grid;
+  grid-template-columns: 18px 60px 110px 90px 100px minmax(120px, 1fr);
+  gap: 6px;
+  width: 100%;
+  height: 24px;
+  text-align: left;
+}
+
+.audit-entry-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audit-entry-detail {
+  padding: 6px 8px;
+  border: 1px solid var(--rz-border-detail);
+  border-top: 0;
+  background: var(--rz-surface-detail);
+  overflow-wrap: anywhere;
+}
+
+.audit-issues {
+  margin-top: 4px;
+  color: var(--rz-status-error-text);
+}
+
+.audit-message {
+  color: var(--rz-text-secondary);
+}
+
+.audit-error {
+  color: var(--rz-status-error-text);
+}
+
+.path-favorites-window {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 8px;
+  height: 100%;
+  background: var(--rz-surface-dialog);
+  overflow: hidden;
+}
+
+.path-favorites-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.path-favorites-actions button {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.path-favorites-main {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.path-favorites-list {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-content);
+}
+
+.path-favorites-entry {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  background: var(--rz-surface-content);
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+}
+
+.path-favorites-entry span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path-favorites-entry:hover,
+.path-favorites-entry:focus,
+.path-favorites-entry.selected-path-favorite {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.path-favorites-empty {
+  padding: 6px;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-content);
+  color: var(--rz-text-secondary);
+  font-family: var(--rz-font-list);
+  font-weight: 600;
+}
+
+.path-favorites-error {
+  min-height: 18px;
+  padding-top: 5px;
+  color: var(--rz-status-error-text);
+  overflow-wrap: anywhere;
+}
+
+.open-with-affinities-window {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--rz-surface-dialog);
+  overflow: hidden;
+}
+
+.open-with-affinities-list-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.open-with-affinities-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.open-with-affinities-actions button {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.open-with-affinities-list,
+.open-with-application-list {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-content);
+}
+
+.open-with-affinities-list [role='option'],
+.open-with-application-list button {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  background: var(--rz-surface-content);
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-list);
+  text-align: left;
+}
+
+.open-with-affinities-list [role='option'] {
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 5px;
+  min-height: 40px;
+  padding: 4px 6px;
+}
+
+.open-with-application-list button {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 6px;
+}
+
+.open-with-affinities-list img,
+.open-with-application-list img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.open-with-affinity-fallback-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.open-with-affinities-list strong,
+.open-with-affinities-list small,
+.open-with-application-list span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open-with-affinities-list small,
+.open-with-application-list small {
+  color: var(--rz-text-secondary);
+  font-size: var(--rz-font-size-caption);
+}
+
+.open-with-affinities-list [role='option']:hover,
+.open-with-affinities-list [role='option']:focus,
+.open-with-affinities-list [role='option'].selected-open-with-affinity,
+.open-with-application-list button:hover,
+.open-with-application-list button:focus,
+.open-with-application-list button.selected-open-with-application {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.open-with-affinities-list [role='option']:hover small,
+.open-with-affinities-list [role='option']:focus small,
+.open-with-affinities-list [role='option'].selected-open-with-affinity small,
+.open-with-application-list button:hover small,
+.open-with-application-list button:focus small,
+.open-with-application-list button.selected-open-with-application small {
+  color: var(--rz-text-on-accent);
+}
+
+.open-with-affinities-form {
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.open-with-source-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.open-with-source-toggle button,
+.open-with-resolve-button,
+.open-with-affinities-submit button {
+  min-height: 24px;
+  padding: 2px 8px;
+  font-weight: 700;
+}
+
+.open-with-source-toggle button.active-source {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+}
+
+.open-with-field {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.open-with-field span {
+  font-weight: 700;
+}
+
+.open-with-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 2px 5px;
+  border: 1px inset var(--rz-border-data);
+  font: inherit;
+}
+
+.open-with-selected-file-hint,
+.open-with-type-details,
+.open-with-affinities-empty {
+  padding: 5px 6px;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-content);
+  color: var(--rz-text-secondary);
+  font-weight: 600;
+}
+
+.open-with-type-details {
+  display: grid;
+  gap: 2px;
+  min-height: 58px;
+}
+
+.open-with-type-details span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open-with-affinities-error,
+.open-with-affinities-status {
+  min-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+.open-with-affinities-error {
+  color: var(--rz-status-error-text);
+}
+
+.open-with-affinities-status {
+  color: var(--rz-affinity-success-text);
+}
+
+.open-with-affinities-submit {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sftp-connections-window {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--rz-surface-dialog);
+  overflow: hidden;
+}
+
+.sftp-connection-list-pane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.sftp-connection-list-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.sftp-connection-list-actions button,
+.sftp-session-row button {
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.sftp-connection-list,
+.sftp-session-list {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  border: 1px inset var(--rz-border-data);
+  background: var(--rz-surface-content);
+}
+
+.sftp-connection-list button {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  padding: 3px 6px;
+  border: 0;
+  background: var(--rz-surface-content);
+  color: var(--rz-text-primary);
+  font-family: var(--rz-font-list);
+  text-align: left;
+}
+
+.sftp-connection-list button span,
+.sftp-session-row span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sftp-connection-list button small {
+  overflow: hidden;
+  color: var(--rz-text-secondary);
+  font-size: var(--rz-font-size-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sftp-connection-list button:hover,
+.sftp-connection-list button:focus,
+.sftp-connection-list button.selected-sftp-profile {
+  background: var(--rz-menu-active-bg);
+  color: var(--rz-text-on-accent);
+  outline: 0;
+}
+
+.sftp-connection-list button:hover small,
+.sftp-connection-list button:focus small,
+.sftp-connection-list button.selected-sftp-profile small {
+  color: var(--rz-text-on-accent);
+}
+
+.sftp-empty {
+  padding: 6px;
+  color: var(--rz-text-secondary);
+  font-weight: 600;
+}
+
+.sftp-session-list {
+  max-height: 76px;
+}
+
+.sftp-session-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  min-height: 26px;
+  padding-left: 6px;
+  border-bottom: 1px solid var(--rz-surface-disabled);
+}
+
+.sftp-connection-form {
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, auto) 20px auto;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.sftp-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) 70px;
+  gap: 6px;
+}
+
+.sftp-connection-form label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.sftp-connection-form label span {
+  font-size: var(--rz-font-size-caption);
+}
+
+.sftp-connection-form input,
+.sftp-connection-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 1px inset var(--rz-border-data);
+  border-radius: 0;
+  background: var(--rz-surface-content);
+  font-family: var(--rz-font-list);
+  font-size: var(--rz-font-size-body);
+}
+
+.sftp-connection-form input {
+  height: 22px;
+  padding: 0 4px;
+  line-height: 20px;
+}
+
+.sftp-connection-form textarea {
+  resize: none;
+}
+
+.sftp-wide-field {
+  min-width: 0;
+}
+
+.sftp-secret-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.sftp-check {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  white-space: nowrap;
+}
+
+.sftp-check input {
+  width: auto;
+}
+
+.sftp-trust-prompt {
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid var(--rz-trust-warning-border);
+  background: var(--rz-trust-warning-bg);
+  overflow-wrap: anywhere;
+}
+
+.sftp-trust-prompt div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sftp-window-status {
+  min-height: 18px;
+  overflow: hidden;
+  color: var(--rz-status-success-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sftp-error {
+  color: var(--rz-status-error-text);
+}
+
+.sftp-failure-details {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.sftp-failure-details span {
+  max-width: 150px;
+  overflow: hidden;
+  padding: 0 4px;
+  border: 1px solid var(--rz-trust-error-border);
+  background: var(--rz-status-error-bg);
+  color: var(--rz-status-error-text);
+  font-size: 10px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+}
+
+.sftp-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.sftp-form-actions button,
+.sftp-trust-prompt button {
+  flex: 0 0 auto;
+  min-width: 76px;
+  height: 24px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .sftp-connections-window {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+
+  .sftp-connections-window:has(.sftp-connection-list-pane) {
+    grid-template-rows: 120px minmax(0, 1fr);
+  }
+
+  .sftp-session-list {
+    max-height: 52px;
+  }
+}
